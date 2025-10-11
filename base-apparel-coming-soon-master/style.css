@@ -79,8 +79,11 @@ body{
 }
 
 #emailForm{
-    display: flex;
-    gap: 10px;
+    
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
 }
 
 #email{
@@ -90,17 +93,41 @@ body{
     border: 1px solid #caa;
 }
 
-button{
+#emailForm input {
+    width: 100%;
+    padding: 15px 100px 15px 20px;
+    border: 1px solid #ccc;
+    border-radius: 50px;
+    font-size: 16px;
+    outline: none;
+}
+
+#emailForm button{
     background: #c96b6b;
     color: #fff;
     border: none;
-    border-radius: 25px;
+    border-radius: 50px;
     padding: 10px 25px;
     cursor: pointer;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 70px;
+    background: linear-gradient(135deg, #f8bfbf, #ee8c8c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
 }
 
 button:hover{
     background: #b45c5c;
+}
+
+#emailForm button img{
+    width: 15px;
+    height: 15px;
 }
 
 /* RIGHT SIDE */
@@ -110,4 +137,77 @@ button:hover{
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
+}
+
+/* RESPONSIVE (MOBILE) STYLES */
+@media (max-width: 768px){
+    /* STACK IMAGE ON TOP AND TEXT BELOW */
+    .hero{
+        flex-direction: column-reverse;
+        height: auto;
+    }
+    
+    .left-side{
+        width: 100%;
+        padding: 50px 30px;
+        align-items: center;
+        text-align: center;
+        background-image: none; /* REMOVE BACKGROUND PATTERN FOR CLARITY ON MOBILE */
+
+    }
+
+    .logo{
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 0;
+        z-index: 10;
+    }
+
+    .logo img{
+        width: 120px;
+    }
+
+    .hero-content{
+        max-width: 100%;
+        z-index: 2;
+    }
+
+    .hero-content h1{
+        font-size: 2.2rem;
+        letter-spacing: 4px;
+    }
+
+    .hero-content p{
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    #emailForm{
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+        max-width: 320px;
+        margin: 0 auto;
+
+    }
+
+    #email{
+        flex: 1;
+        padding: 12px 18px;
+    }
+
+    button{
+        border-radius: 25px;
+        padding: 10px 25px;
+    }
+
+    /* RIGHT SIDE IMAGE MOVES TO TOP */
+    .right-side{
+        width: 100%;
+        height: 250px;
+        background-image: url("images/hero-mobile.jpg");
+        background-size: cover;
+        background-position: top center;
+    }
 }
