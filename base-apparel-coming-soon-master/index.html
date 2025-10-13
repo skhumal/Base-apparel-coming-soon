@@ -9,24 +9,33 @@
 </head>
 <body>
   <section class="hero">
-    <div class="left-side">
-      <div class="logo">
-        <img src="images/logo.svg" alt="logo">
-      </div>
-      <!-- HERO CONTENT BELOW -->
+    <div class="logo-wrapper">
+      
+        <div class="logo">
+          <img src="images/logo.svg" alt="logo">
+        </div>
+    </div>
+  
+
+       <div class="left-side">
+       <!-- HERO CONTENT BELOW -->
     <div class="hero-content">
       <div class="hero-text">
         <h1><span>WE'RE</span><br>COMING <br>SOON</h1>
         <p>Hello fellow shoppers! We're currently building our new fashion store. Add your ebelow to stay up-to-date with announcements and our launch deals.</p>
       </div>
-      <form id="emailForm">
-        <input type="email" id="email" name="email" required placeholder="Email Address">
-        <button type="submit"><img src="images/icon-arrow.svg" alt="Submit"></button>
+      <form id="emailForm" novalidate>
+        <div class="input-wrapper">
+         <input type="email" id="email" name="email" required placeholder="Email Address">
+         <button type="submit"><img src="images/icon-arrow.svg" alt="Submit"></button>
+        </div>
+        <small class="error-message">Please provide a valid email</small>
       </form>
     </div>
   </div>
-    <div class="right-side"></div>
+  <div class="right-side"></div>
   </section>
+    
 
   <script src="script.js"></script>
 </body>

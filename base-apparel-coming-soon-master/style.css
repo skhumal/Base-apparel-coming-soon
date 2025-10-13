@@ -14,6 +14,8 @@ body{
 .hero{
     display: flex;
     height: 100vh;
+    flex-direction: row;
+    position: relative;
 }
 
 /* LEFT SIDE */
@@ -22,26 +24,25 @@ body{
     width: 60%;
     background-color: #fff5f5;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     padding-left: 100px;
     justify-content: center;
-    overflow: hidden;
     background-image: url("images/bg-pattern-desktop.svg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
 }
 
-.left-side .background{
+/*.left-side .background{
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.4; /* So my text stands out */
+    opacity: 0.4; 
     z-index: 1;
-}
+}*/
 
 /* HERO TEXT AND LOGO */
 .hero-content{
@@ -57,9 +58,24 @@ body{
     position: absolute;
     top: 50px;
     left: 100px;
-    z-index: 3;
+    z-index: 6;
+    pointer-events: auto;
 }
 
+.logo-wrapper{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height:0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.logo img{
+    display: block;
+    width: 100%;
+}
 .hero-content h1{
     font-size: 3.5rem;
     text-transform: uppercase;
@@ -82,7 +98,7 @@ body{
     
     position: relative;
     width: 100%;
-    max-width: 350px;
+    max-width: 450px;
     margin: 20px auto;
 }
 
@@ -139,29 +155,65 @@ button:hover{
     background-position: center;
 }
 
+.input-wrapper{
+    position: relative;
+}
+
+.error-icon{
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+}
+
+.error-message{
+    color: hsl(0, 93%, 68%);
+    font-size: 0.8rem;
+    margin-top: 8px;
+    display: none;
+}
+
+.input-error input {
+    border: 2px solid hsl(0, 93%, 68%);
+}
+
 /* RESPONSIVE (MOBILE) STYLES */
 @media (max-width: 768px){
     /* STACK IMAGE ON TOP AND TEXT BELOW */
     .hero{
-        flex-direction: column-reverse;
+        flex-direction: column;
         height: auto;
+    }
+
+    .logo-wrapper{
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 25px 20px;
+        order: 0;
+        pointer-events: auto;
+        background: #fff5f5;
+        z-index: 10;
     }
     
     .left-side{
+        order: 2;
         width: 100%;
-        padding: 50px 30px;
+        padding: 0 25px 40px;
         align-items: center;
-        text-align: center;
         background-image: none; /* REMOVE BACKGROUND PATTERN FOR CLARITY ON MOBILE */
-
+        text-align: center;
+        background: #fff5f5;
     }
 
     .logo{
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        padding: 0;
-        z-index: 10;
+        position: relative;
+        width: 120%;
+        top: 0;
+        left: 0;
+        text-align: left;
+        margin: 0;
     }
 
     .logo img{
@@ -169,45 +221,50 @@ button:hover{
     }
 
     .hero-content{
-        max-width: 100%;
-        z-index: 2;
+        max-width: 350px;
+        
     }
 
     .hero-content h1{
-        font-size: 2.2rem;
+        font-size: 2rem;
         letter-spacing: 4px;
+        margin-top: 25px;
+    }
+
+    .hero-content h1 span{
+        color:#c96b6b;
+        font-weight: 300;
     }
 
     .hero-content p{
         font-size: 0.95rem;
         margin-bottom: 25px;
+        color:#6b5555;
     }
 
     #emailForm{
-        flex-direction: row;
-        width: 100%;
-        justify-content: center;
         max-width: 320px;
-        margin: 0 auto;
-
+        margin: 20px auto;
     }
 
-    #email{
-        flex: 1;
-        padding: 12px 18px;
+    #emailForm button{
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 65px;
+        border-radius: 50px;
     }
-
-    button{
-        border-radius: 25px;
-        padding: 10px 25px;
-    }
+       
 
     /* RIGHT SIDE IMAGE MOVES TO TOP */
     .right-side{
+        order: 1; /* comes after logo */
         width: 100%;
         height: 250px;
         background-image: url("images/hero-mobile.jpg");
         background-size: cover;
         background-position: top center;
+        background-repeat: no-repeat;
     }
 }
